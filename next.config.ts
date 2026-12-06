@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/projects/operations-data-review-suite", destination: "/#projects", permanent: true },
+      { source: "/projects/lukas", destination: "/projects/kuadrito", permanent: true },
     ];
   },
 };

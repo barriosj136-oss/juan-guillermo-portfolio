@@ -20,8 +20,10 @@ const projects: { id: string; href: string; img?: string; skills: Skill[]; en: [
     en: ["Bogotá 2025 public budget", "7,681 official records in SQL and Python", "Public data"], es: ["Presupuesto público de Bogotá 2025", "7.681 registros oficiales en SQL y Python", "Datos públicos"] },
   { id: "novatech", href: "/projects/novatech", img: "/shots/novatech.jpg", skills: ["sql", "python", "excel", "dashboards"],
     en: ["NovaTech invoices and payments", "4,800 rows that must reconcile", "Synthetic data"], es: ["NovaTech: facturas y pagos", "4.800 filas que deben cuadrar", "Datos sintéticos"] },
-  { id: "lukas", href: "/projects/lukas", img: "/shots/lukas-home.jpg", skills: ["script", "dashboards"],
-    en: ["Lukas, a budgeting app", "Bank statements read from PDF", "Live app"], es: ["Lukas, app de presupuesto", "Extractos bancarios leídos desde PDF", "App en uso"] },
+  { id: "kuadrito", href: "/projects/kuadrito", img: "/shots/kuadrito-money.jpg", skills: ["script", "dashboards"],
+    en: ["Kuadrito, money and life planner", "Statements, bank messages and receipts turned into clean data", "Live app"], es: ["Kuadrito, planeador de plata y vida", "Extractos, mensajes del banco y facturas convertidos en datos limpios", "App en vivo"] },
+  { id: "grit", href: "https://grit-beta-umber.vercel.app", skills: ["script"],
+    en: ["Grit, a training and nutrition app", "Food photos read by AI, with a confidence level and a correction step", "Live app"], es: ["Grit, app de entrenamiento y nutrición", "Fotos de comida leídas por IA, con nivel de confianza y corrección", "App en vivo"] },
   { id: "trazo", href: "/projects/unit-economics", skills: ["excel"],
     en: ["Unit economics for a small shop", "Cost build-up and break-even model", "Case study"], es: ["Economía unitaria de un emprendimiento", "Costos, comisiones y punto de equilibrio", "Caso escrito"] },
   { id: "copilot", href: "/projects/operations-decision-copilot", skills: ["script"],
@@ -39,16 +41,17 @@ const copy = {
     facts: [["Based in", "Bogotá, Colombia"], ["Degree", "Electronic Engineering, Universidad de los Andes"], ["Languages", "Spanish, English (C1)"]],
     numbers: [["7,681", "official budget records cleaned and reconciled in SQL and Python"], ["18,000", "accounts I helped bulk-load into Oracle instead of typing them one by one"], ["0", "difference between my rebuilt reserve logic and the workbook’s control totals"], ["38 h", "of manual work saved, by its own timer, in the first four days of my operations suite"]],
     toolkit: "Toolkit", using: "Working with", learning: "Learning now",
-    tools: [["SQL", "joins, CTEs, window functions"], ["Python", "cleaning and validation"], ["Excel", "pivots, lookups, reconciliation"], ["Apps Script and JavaScript", "dashboards and tools"], ["Charts", "SVG, Chart.js"], ["AI-assisted development", "Claude Code, Codex"]],
+    tools: [["SQL", "joins, CTEs, window functions"], ["Python", "cleaning and validation"], ["Excel", "pivots, lookups, reconciliation"], ["Apps Script and JavaScript", "dashboards and tools"], ["Charts", "SVG, Chart.js"], ["AI-assisted work", "Claude Code, Codex, checked by my own tests"]],
     next: [["Power BI and DAX", "in progress"], ["pandas", "in progress"], ["PostgreSQL", "next"], ["Statistics", "next"]],
     workTitle: "Selected work", filterLabel: "Filter by skill", all: "All",
     skills: { sql: "SQL", python: "Python", excel: "Excel", dashboards: "Dashboards", script: "Apps Script & JS" },
-    bandCaption: "The reserve dashboard demo. Every month is checked against the workbook’s own floored totals before it is shown.",
+    bandCaption: "The reserve dashboard demo: actual months in solid bars, projections dashed, each one checked against the workbook’s own totals.",
     galleryTitle: "Built to be used",
-    gallery: [["Action Plan in Ops Studio: settlements, payments and open balance per customer.", "/projects/ops-studio/action-plan"], ["Bogotá’s 2025 commitments, month by month, from the District Treasury’s open data.", "/projects/bogota-budget"], ["Lukas on a phone: what is left this month, and what each day cost.", "/projects/lukas"]],
+    gallery: [["Action Plan in Ops Studio: settlements, payments and open balance per customer.", "/projects/ops-studio/action-plan"], ["Bogotá’s 2025 commitments, month by month, from the District Treasury’s open data.", "/projects/bogota-budget"], ["Kuadrito on a phone: what is left this cycle, and a forecast of how it ends.", "/projects/kuadrito"]],
     processTitle: "From raw file to answer",
     process: "Most of the work happens before the chart. This is the order I follow on every project on this page.",
-    slip: [["Before the data", [["Write the question and who acts on it", "Brief"], ["Find the source and its owner", "Source"]]], ["In the data", [["Fix formats, keys and duplicates", "Python, SQL"], ["Rebuild the logic people already trust", "Excel to code"], ["Check every total against its control", "Gap = 0"]]], ["After", [["Chart only what answers the question", "Dashboard"], ["Write what changed and why", "Note"]]]] as [string, [string, string][]][],
+    ai: "AI is part of how I work, not a substitute for knowing the work. I use Claude Code and Codex to write and review code much faster; I decide what to build, set the rules the numbers must follow and check every result against its source before anyone sees it. That is how one analyst built the dashboards and apps on this page.",
+    slip: [["Before the data", [["Write the question and who acts on it", "Brief"], ["Find the source and its owner", "Source"]]], ["In the data", [["Fix formats, keys and duplicates", "Python, SQL"], ["Rebuild the logic people already trust", "Excel to code"], ["Build it faster with AI, then review what it wrote", "AI + review"], ["Check every total against its control", "Gap = 0"]]], ["After", [["Chart only what answers the question", "Dashboard"], ["Write what changed and why", "Note"]]]] as [string, [string, string][]][],
     slipEnd: ["A number the team can act on", "Checked"],
     expTitle: "Experience and education",
     groups: [
@@ -62,7 +65,7 @@ const copy = {
     fullResume: "Full résumé",
     contactLine: "Hiring a data analyst? Write to me.",
     place: "Bogotá, Colombia · Spanish and English",
-    footerLinks: [["Work", [["Reserve dashboard", "/projects/reserve-dashboard"], ["Ops Studio", "/projects/ops-studio"], ["Bogotá budget", "/projects/bogota-budget"], ["Lukas", "/projects/lukas"]]], ["Résumé", [["Web résumé", "/resume"], ["PDF in English", "/cv/Juan-Guillermo-Barrios-Resume.pdf"], ["PDF en español", "/cv/Juan-Guillermo-Barrios-Hoja-de-Vida.pdf"]]]] as [string, [string, string][]][],
+    footerLinks: [["Work", [["Reserve dashboard", "/projects/reserve-dashboard"], ["Ops Studio", "/projects/ops-studio"], ["Bogotá budget", "/projects/bogota-budget"], ["Kuadrito", "/projects/kuadrito"]]], ["Résumé", [["Web résumé", "/resume"], ["PDF in English", "/cv/Juan-Guillermo-Barrios-Resume.pdf"], ["PDF en español", "/cv/Juan-Guillermo-Barrios-Hoja-de-Vida.pdf"]]]] as [string, [string, string][]][],
     legal: "© 2026 Juan Guillermo Barrios Villamil. Demos use public, synthetic or fictional data only.", top: "Back to top",
   },
   es: {
@@ -75,16 +78,17 @@ const copy = {
     facts: [["Ciudad", "Bogotá, Colombia"], ["Título", "Ingeniería Electrónica, Universidad de los Andes"], ["Idiomas", "Español, inglés (C1)"]],
     numbers: [["7.681", "registros oficiales de presupuesto limpiados y conciliados en SQL y Python"], ["18.000", "cuentas que ayudé a cargar a Oracle en bloque, en vez de digitarlas una por una"], ["0", "de diferencia entre mi lógica de reserva y los totales de control del libro de Excel"], ["38 h", "de trabajo manual ahorradas, según su propio cronómetro, en los primeros cuatro días de mi suite operativa"]],
     toolkit: "Herramientas", using: "Trabajo con", learning: "Aprendiendo",
-    tools: [["SQL", "JOIN, CTE, funciones de ventana"], ["Python", "limpieza y validación"], ["Excel", "tablas dinámicas, búsquedas, conciliación"], ["Apps Script y JavaScript", "dashboards y herramientas"], ["Gráficos", "SVG, Chart.js"], ["Desarrollo asistido por IA", "Claude Code, Codex"]],
+    tools: [["SQL", "JOIN, CTE, funciones de ventana"], ["Python", "limpieza y validación"], ["Excel", "tablas dinámicas, búsquedas, conciliación"], ["Apps Script y JavaScript", "dashboards y herramientas"], ["Gráficos", "SVG, Chart.js"], ["Trabajo asistido por IA", "Claude Code, Codex, verificado con mis pruebas"]],
     next: [["Power BI y DAX", "en curso"], ["pandas", "en curso"], ["PostgreSQL", "siguiente"], ["Estadística", "siguiente"]],
     workTitle: "Proyectos", filterLabel: "Filtrar por habilidad", all: "Todos",
     skills: { sql: "SQL", python: "Python", excel: "Excel", dashboards: "Dashboards", script: "Apps Script y JS" },
-    bandCaption: "La demo del dashboard de reserva. Cada mes se compara con los totales del propio libro de Excel antes de mostrarse.",
+    bandCaption: "La demo del dashboard de reserva: meses reales en barras sólidas, proyecciones punteadas, y cada uno comparado con los totales del propio libro.",
     galleryTitle: "Hechos para usarse",
-    gallery: [["Action Plan en Ops Studio: acuerdos, pagos y saldo abierto por cliente.", "/projects/ops-studio/action-plan"], ["Compromisos de Bogotá 2025 mes a mes, con datos abiertos de la Secretaría de Hacienda.", "/projects/bogota-budget"], ["Lukas en el celular: cuánto queda este mes y cuánto costó cada día.", "/projects/lukas"]],
+    gallery: [["Action Plan en Ops Studio: acuerdos, pagos y saldo abierto por cliente.", "/projects/ops-studio/action-plan"], ["Compromisos de Bogotá 2025 mes a mes, con datos abiertos de la Secretaría de Hacienda.", "/projects/bogota-budget"], ["Kuadrito en el celular: cuánto queda del ciclo y un pronóstico de cómo termina.", "/projects/kuadrito"]],
     processTitle: "Del archivo a la respuesta",
     process: "Casi todo el trabajo ocurre antes del gráfico. Este es el orden que sigo en cada proyecto de esta página.",
-    slip: [["Antes de los datos", [["Escribir la pregunta y quién actúa con ella", "Brief"], ["Encontrar la fuente y su dueño", "Fuente"]]], ["En los datos", [["Arreglar formatos, llaves y duplicados", "Python, SQL"], ["Reconstruir la lógica en la que ya confían", "Excel a código"], ["Comparar cada total con su control", "Dif. = 0"]]], ["Después", [["Graficar solo lo que responde la pregunta", "Dashboard"], ["Escribir qué cambió y por qué", "Nota"]]]] as [string, [string, string][]][],
+    ai: "La IA es parte de cómo trabajo, no un reemplazo de saber hacer el trabajo. Uso Claude Code y Codex para escribir y revisar código mucho más rápido; yo decido qué construir, defino las reglas que deben cumplir los números y verifico cada resultado contra su fuente antes de que alguien lo vea. Así un solo analista construyó los dashboards y apps de esta página.",
+    slip: [["Antes de los datos", [["Escribir la pregunta y quién actúa con ella", "Brief"], ["Encontrar la fuente y su dueño", "Fuente"]]], ["En los datos", [["Arreglar formatos, llaves y duplicados", "Python, SQL"], ["Reconstruir la lógica en la que ya confían", "Excel a código"], ["Construir más rápido con IA y revisar lo que escribió", "IA + revisión"], ["Comparar cada total con su control", "Dif. = 0"]]], ["Después", [["Graficar solo lo que responde la pregunta", "Dashboard"], ["Escribir qué cambió y por qué", "Nota"]]]] as [string, [string, string][]][],
     slipEnd: ["Un número con el que el equipo puede actuar", "Verificado"],
     expTitle: "Experiencia y formación",
     groups: [
@@ -98,7 +102,7 @@ const copy = {
     fullResume: "Hoja de vida completa",
     contactLine: "¿Buscas un analista de datos? Escríbeme.",
     place: "Bogotá, Colombia · Español e inglés",
-    footerLinks: [["Proyectos", [["Dashboard de reserva", "/projects/reserve-dashboard"], ["Ops Studio", "/projects/ops-studio"], ["Presupuesto de Bogotá", "/projects/bogota-budget"], ["Lukas", "/projects/lukas"]]], ["Hoja de vida", [["Hoja de vida web", "/resume"], ["PDF en español", "/cv/Juan-Guillermo-Barrios-Hoja-de-Vida.pdf"], ["PDF in English", "/cv/Juan-Guillermo-Barrios-Resume.pdf"]]]] as [string, [string, string][]][],
+    footerLinks: [["Proyectos", [["Dashboard de reserva", "/projects/reserve-dashboard"], ["Ops Studio", "/projects/ops-studio"], ["Presupuesto de Bogotá", "/projects/bogota-budget"], ["Kuadrito", "/projects/kuadrito"]]], ["Hoja de vida", [["Hoja de vida web", "/resume"], ["PDF en español", "/cv/Juan-Guillermo-Barrios-Hoja-de-Vida.pdf"], ["PDF in English", "/cv/Juan-Guillermo-Barrios-Resume.pdf"]]]] as [string, [string, string][]][],
     legal: "© 2026 Juan Guillermo Barrios Villamil. Las demos usan solo datos públicos, sintéticos o ficticios.", top: "Volver arriba",
   },
 };
@@ -203,7 +207,7 @@ export default function PortfolioHome() {
         <div className={styles.galleryGrid}>
           <figure className={styles.gWide} data-reveal><a href={t.gallery[0][1]}><img src="/shots/ops-actionplan.jpg" alt="" width={1260} height={680} loading="lazy"/></a><figcaption>{t.gallery[0][0]}</figcaption></figure>
           <figure className={styles.gMid} data-reveal><a href={t.gallery[1][1]}><img src="/shots/bogota.jpg" alt="" width={1100} height={688} loading="lazy"/></a><figcaption>{t.gallery[1][0]}</figcaption></figure>
-          <figure className={styles.gPhones} data-reveal><a href={t.gallery[2][1]}><img src="/shots/lukas-home.jpg" alt="" width={375} height={812} loading="lazy"/><img src="/shots/lukas-calendar.jpg" alt="" width={375} height={812} loading="lazy"/></a><figcaption>{t.gallery[2][0]}</figcaption></figure>
+          <figure className={styles.gPhones} data-reveal><a href={t.gallery[2][1]}><img src="/shots/kuadrito-money.jpg" alt="" width={390} height={844} loading="lazy"/><img src="/shots/kuadrito-insights.jpg" alt="" width={390} height={844} loading="lazy"/></a><figcaption>{t.gallery[2][0]}</figcaption></figure>
         </div>
       </section>
 
@@ -211,6 +215,7 @@ export default function PortfolioHome() {
         <div className={styles.processText} data-reveal>
           <h2 id="process-title" className={styles.h2Large}>{t.processTitle}</h2>
           <p>{t.process}</p>
+          <p>{t.ai}</p>
         </div>
         <div className={styles.slip} data-reveal>
           {t.slip.map(([group, rows]) => <div key={group} className={styles.slipGroup}>

@@ -140,6 +140,7 @@
 .process { margin-top: var(--gap); padding: 120px var(--m) 72px; background: var(--ink); color: #fff; display: grid; grid-template-columns: repeat(12, 1fr); gap: 32px; align-items: start; }
 .processText { grid-column: 1 / span 5; }
 .processText p { margin: 0; max-width: 30ch; font-size: var(--lead); line-height: 1.35; }
+.processText p + p { margin-top: 1.1em; font-size: var(--body); line-height: 1.5; max-width: 40ch; opacity: .9; }
 .slip { grid-column: 7 / span 5; max-width: 480px; background: #ffffff; color: var(--ink); padding: 32px 32px 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 95% 100%, 90% calc(100% - 14px), 85% 100%, 80% calc(100% - 14px), 75% 100%, 70% calc(100% - 14px), 65% 100%, 60% calc(100% - 14px), 55% 100%, 50% calc(100% - 14px), 45% 100%, 40% calc(100% - 14px), 35% 100%, 30% calc(100% - 14px), 25% 100%, 20% calc(100% - 14px), 15% 100%, 10% calc(100% - 14px), 5% 100%, 0 calc(100% - 14px)); padding-bottom: 46px; font-size: var(--body); }
 .slipGroup h3 { margin: 28px 0 8px; font-size: var(--body); font-weight: 600; }
 .slipGroup:first-child h3 { margin-top: 0; }

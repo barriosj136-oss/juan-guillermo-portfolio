@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/projects/operations-decision-copilot",
     "/projects/reserve-dashboard",
     "/projects/ops-studio",
-    "/projects/lukas",
+    "/projects/kuadrito",
     "/projects/unit-economics",
     ...opsViews.map(({ slug }) => `/projects/ops-studio/${slug}`),
   ];

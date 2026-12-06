@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Reserve Dashboard · Fictional demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,6 +87,9 @@
   .chart .bar { fill: var(--accent); opacity: .42; transition: opacity .15s; }
   .chart .col:hover .bar, .chart .col:focus-visible .bar { opacity: .7; }
   .chart .col.sel .bar { opacity: 1; }
+  .chart .bar.proj { fill-opacity: .25; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .chart .col.sel .bar.proj { fill-opacity: .55; }
+  th.proj { font-style: italic; }
   .chart .col.sel .xlab { fill: var(--ink); font-weight: 600; }
   .chart .col { cursor: pointer; outline: none; }
   .chart .col:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
@@ -103,6 +107,7 @@
   td { background: rgba(var(--cell), var(--a, 0)); }
   td.sel { box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent); }
   td.zero { color: var(--ink-3); }
+  td.neg { color: var(--bad); }
   tfoot > tr > * { border-top: 2px solid var(--ink); font-weight: 700; }
   tfoot td { background: none; }
 
@@ -131,49 +136,46 @@
   .status.err { color: var(--bad); }
   .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
-  .credit a { color: var(--accent-ink); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-</head>
-<body>
+<style>.demo-note{margin:18px 0 0;padding:8px 12px;border:1px dashed var(--rule);border-radius:9px;color:var(--ink-2);font-size:13px;background:var(--surface)}</style>
+<script>window.DEMO_DATA = {"rolling":{"kind":"rolling","periods":["09-2026","10-2026","11-2026","12-2026","01-2027","02-2027","03-2027","04-2027"],"totals":[11967876.583651153,12485153.306323681,13180074.31190843,13846459.122205423,14463419.164132921,15176235.659481613,15765202.910684215,16373447.262332294],"check":[null,null,null,null,null,null,null,null],"actual":[true,true,false,false,false,false,false,false],"from":["09-2026","10-2026","10-2026","10-2026","10-2026","10-2026","10-2026","10-2026"],"risk":{"periods":["10-2026","11-2026","12-2026","01-2027","02-2027","03-2027","04-2027"],"totals":[687659.7118448894,694921.0055847485,1361305.8158817422,1978265.85780924,2691082.353157932,3280049.604360534,3888293.956008613],"from":["09-2026","10-2026","10-2026","10-2026","10-2026","10-2026","10-2026"],"vsl":[{"name":"Collector A","vals":[147364.0043515279,179776.40693800058,351617.46295944694,496470.91520528216,668051.3522755988,786807.1040036473,939928.8241526484]},{"name":"Legal queue","vals":[24868.78980311344,29286.032945977408,67079.44003759068,100505.31126949273,123583.42323160963,167719.32641941658,199337.57252152206]},{"name":"Collector H","vals":[33824.859271085006,46476.10974321782,98603.4408088196,144888.87004962005,185264.7785880547,224516.3286437533,274127.9103452142]},{"name":"Collector C","vals":[83598.62194055133,59054.88754420774,120786.1926356696,198116.07594255288,275288.72344245994,335659.400486022,372521.1360523158]},{"name":"Collector B","vals":[77946.0362434159,56613.45343988435,132945.06014812342,204416.74622142618,282883.66326527833,365693.887231929,429299.51189209754]},{"name":"Collector G","vals":[46567.575845811516,49501.00427215162,103078.75835351716,143868.90364996577,207424.9099314675,241501.69091983233,288184.1693176122]},{"name":"House accounts","vals":[44879.51085891749,57367.32724117383,96256.53263449122,128390.42538162088,165987.22131671768,208575.41435207368,253344.8130344057]},{"name":"Collector F","vals":[42285.564392543514,52621.51533849968,69905.95661078626,81820.92441530654,124942.41117289907,135958.4483252057,157606.30317314668]},{"name":"Unassigned","vals":[34956.68245741946,40195.46613892238,68164.60607379174,107815.73353112326,134603.69123196462,168556.72794698272,191658.0858582419]},{"name":"Terminations queue","vals":[32556.746122087352,39291.77887616109,66516.78136977926,111427.3639490219,170947.87300558155,215377.41108547524,241086.70129473624]},{"name":"Collector E","vals":[42453.78515568026,39739.105075808126,67869.38392823236,104637.18864165421,155502.80346833065,201047.14284408872,239015.50446543389]},{"name":"Collector D","vals":[76357.53540275618,44997.91803073441,118482.20032152359,155907.39955220872,196601.5022279768,228636.722102136,302183.42390124954]}]},"vsl":[{"name":"Collector A","vals":[2858396.7317032055,3225272.4695048686,3405048.876442869,3576889.9324643156,3721743.384710151,3893323.8217804674,4012079.573508516,4165201.293657517]},{"name":"Legal queue","vals":[626803.766186624,619226.2922051358,648512.3251511132,686305.7322427265,719731.6034746285,742809.7154367454,786945.6186245524,818563.8647266579]},{"name":"Collector H","vals":[720216.8987365993,736966.8487239128,783442.9584671307,835570.2895327325,881855.7187735329,922231.6273119675,961483.1773676662,1011094.759069127]},{"name":"Collector C","vals":[1321545.430296863,1044660.2201861481,1103715.1077303558,1165446.4128218177,1242776.296128701,1319948.943628608,1380319.62067217,1417181.356238464]},{"name":"Collector B","vals":[1203620.4408341993,1389541.9209715598,1446155.3744114442,1522486.9811196832,1593958.667192986,1672425.5842368382,1755235.8082034888,1818841.4328636574]},{"name":"Collector G","vals":[872469.9593591614,720071.3657199543,769572.3699921059,823150.1240734714,863940.26936992,927496.2756514217,961573.0566397866,1008255.5350375664]},{"name":"House accounts","vals":[537399.5958619306,748296.4039800965,805663.7312212703,844552.9366145877,876686.8293617173,914283.6252968141,956871.8183321701,1001641.2170145022]},{"name":"Collector F","vals":[710889.1479247845,669821.5677725103,722443.08311101,739727.5243832966,751642.4921878169,794763.9789454094,805780.016097716,827427.870945657]},{"name":"Unassigned","vals":[536620.937269837,581776.3081387439,621971.7742776662,649940.9142125356,689592.0416698671,716379.9993707085,750333.0360857266,773434.3939969857]},{"name":"Terminations queue","vals":[633070.0899566148,883424.9552102147,922716.7340863758,949941.736579994,994852.3191592366,1054372.8282157963,1098802.36629569,1124511.656504951]},{"name":"Collector E","vals":[979231.8588912615,919438.4272229605,959177.5322987686,987307.8111511929,1024075.6158646147,1074941.2306912912,1120485.5700670492,1158453.9316883944]},{"name":"Collector D","vals":[967611.726630051,946656.5266875696,991654.444718304,1065138.7270090932,1102563.9262397783,1143258.0289155464,1175293.2487897056,1248839.950588819]}],"meta":{"rows":1500,"accounts":1500}},"source":"demo data","updated":"2026-12-06T15:32:47.006Z"};</script>
+
 <div class="wrap">
   <header class="top">
     <h1>Reserve Dashboard</h1>
     <div class="top-actions">
       <div class="seg" role="group" aria-label="View">
         <button type="button" data-view="rolling" aria-pressed="true">General Reserve</button>
-        <button type="button" data-view="general" aria-pressed="false">Rolling</button>
+        <button type="button" data-view="general" aria-pressed="false">Rolling Risk</button>
       </div>
     </div>
   </header>
 
+  <p class="demo-note" role="note">Demo with made-up numbers. Add #admin to the link to see the admin view with Load data.</p>
   <main id="main"></main>
 
   <footer class="foot">
-    <p class="credit">Hub by Juan Guillermo Barrios · <strong>Fictional demo data</strong> · Sample files: <a id="dlGeneral" download="sample-monthly-360.csv">monthly 360+</a>, <a id="dlRolling" download="sample-accumulated-reserve.csv">accumulated reserve</a></p>
+    <p class="credit">Hub by Juan Guillermo Barrios</p>
     <button type="button" class="linkish" id="openLoader" hidden>Load data</button>
   </footer>
 </div>
 
 <dialog id="loader" aria-labelledby="ldTitle">
   <h2 id="ldTitle">Load data</h2>
-  <p class="lead">Pick the Excel workbook. The tabs are chosen and loaded automatically, and the new numbers replace the demo data in this browser tab only.</p>
+  <p class="lead">Pick the Excel workbook. The tabs are chosen and loaded automatically, and the new numbers replace the current ones for everyone.</p>
   <label class="field">Excel workbook
     <input type="file" id="xlsxFile" accept=".xlsx,.xlsm,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
   </label>
   <details class="alt" id="tabPick" hidden>
     <summary>Change tabs</summary>
     <label class="field">General Reserve tab (accumulated, with the Reserve column) <select id="tabRolling"></select></label>
-    <label class="field">Rolling tab (monthly 360+ balances) <select id="tabGeneral"></select></label>
   </details>
   <details class="alt">
     <summary>Use CSV files instead</summary>
     <label class="field">General Reserve sheet (accumulated, with the Reserve column)
       <input type="file" id="csvRolling" accept=".csv,text/csv">
-    </label>
-    <label class="field">Rolling sheet (monthly 360+ balances, PV)
-      <input type="file" id="csvGeneral" accept=".csv,text/csv">
-      <small>In Excel: File › Save As › CSV UTF-8, once for each sheet. CSV loads faster than a large workbook.</small>
+      <small>In Excel: File › Save As › CSV UTF-8. Rolling Risk is calculated from this sheet.</small>
     </label>
   </details>
   <p class="status" id="ldStatus" role="status"></p>
@@ -267,27 +269,32 @@ function resolveGeneral(h) {
   }, { m: 'Mont-Year 360+', a: 'oracle_account_number', v: 'collections_vsl', b: 'Balance due' });
 }
 
-// The Rolling sheet repeats each period header in 3 blocks (inflows, running total, floored).
-// First occurrence = monthly inflows we compute from; last occurrence = the workbook's floored values, used as a check.
-function resolveRolling(h) {
-  var cols = requireCols({
-    a: firstIndex(h, function (s) { return s === 'oracle_account_number'; }),
-    v: firstIndex(h, function (s) { return s === 'collections_vsl'; })
-  }, { a: 'oracle_account_number', v: 'collections_vsl' });
-  var groups = {}, order = [];
-  h.forEach(function (cell, i) {
-    var p = normMonth(cell);
-    if (!p) return;
-    if (!groups[p]) { groups[p] = []; order.push(p); }
-    groups[p].push(i);
-  });
-  if (!groups.Reserve) throw new Error('Missing column: Reserve.');
-  var periods = ['Reserve'].concat(order.filter(function (p) { return p !== 'Reserve'; }).sort(cmpPeriod));
-  var hasCheck = periods.every(function (p) { return groups[p].length > 1; });
+// A General Reserve sheet repeats the "Reserve, MM-YYYY, ..." header block several times (inflows, running totals,
+// final values), and different monthly files don't wire those blocks the same way. So we read the block the
+// workbook itself totals: the "Reserve" header that has a total in the row above it (the rightmost one if
+// several, or the rightmost "Reserve" when no totals row exists), the month columns right after it, and the
+// account and VSL columns closest to its left. `above` is the row just above the header row.
+function hasTotal(x) { return typeof x === 'number' ? isFinite(x) && x !== 0 : /\d/.test(String(x == null ? '' : x)) && parseNum(x) !== 0; }
+
+function resolveRolling(h, above) {
+  above = above || [];
+  var res = [];
+  h.forEach(function (cell, i) { if (normMonth(cell) === 'Reserve') res.push(i); });
+  if (!res.length) throw new Error('Missing column: Reserve.');
+  var totaled = res.filter(function (i) { return hasTotal(above[i]); });
+  var pool = totaled.length ? totaled : res, start = pool[pool.length - 1];
+  var cols = [start], periods = ['Reserve'];
+  for (var c = start + 1; c < h.length; c++) {
+    var p = normMonth(h[c]);
+    if (!p || p === 'Reserve') break;
+    cols.push(c); periods.push(p);
+  }
+  var nearestLeft = function (name) { var best = -1; h.forEach(function (cell, i) { if (i < start && norm(cell) === name) best = i; }); return best; };
+  var who = requireCols({ a: nearestLeft('oracle_account_number'), v: nearestLeft('collections_vsl') },
+    { a: 'oracle_account_number (left of Reserve)', v: 'collections_vsl (left of Reserve)' });
   return {
-    a: cols.a, v: cols.v, periods: periods,
-    inflow: periods.map(function (p) { return groups[p][0]; }),
-    check: hasCheck ? periods.map(function (p) { return groups[p][groups[p].length - 1]; }) : null
+    a: who.a, v: who.v, periods: periods, cols: cols,
+    totals: cols.map(function (i) { return hasTotal(above[i]) ? parseNum(above[i]) : null; })
   };
 }
 
@@ -324,26 +331,124 @@ function buildGeneral(h, read) {
   };
 }
 
-function buildRolling(h, read) {
-  var c = resolveRolling(h), P = c.periods.length;
-  var d = read([c.a, c.v].concat(c.inflow, c.check || [])), n = d[c.a].length;
-  var tot = new Array(P).fill(0), chk = c.check ? new Array(P).fill(0) : null, byVsl = {}, rows = 0;
+function buildRolling(h, read, above) {
+  var c = resolveRolling(h, above), P = c.periods.length;
+  var d = read([c.a, c.v].concat(c.cols)), n = d[c.a].length;
+  var tot = new Array(P).fill(0), byVsl = {}, rows = 0;
   for (var i = 0; i < n; i++) {
     if (!String(d[c.a][i] == null ? '' : d[c.a][i]).trim()) continue;
     rows++;
     var name = vslName(d[c.v][i]);
-    var r = byVsl[name] || (byVsl[name] = new Array(P).fill(0)), run = 0;
+    var r = byVsl[name] || (byVsl[name] = new Array(P).fill(0));
     for (var p = 0; p < P; p++) {
-      run += parseNum(d[c.inflow[p]][i]);
-      var x = run > 0 ? run : 0;
+      var x = parseNum(d[c.cols[p]][i]);
+      if (x < 0) x = 0; // the sheet already floors at zero; kept as a guard
       tot[p] += x; r[p] += x;
-      if (chk) chk[p] += parseNum(d[c.check[p]][i]);
     }
   }
   return {
-    kind: 'rolling', periods: c.periods, totals: tot, check: chk,
+    kind: 'rolling', periods: c.periods, totals: tot,
+    check: c.totals.some(function (x) { return x !== null; }) ? c.totals : null, // the sheet's own totals row
     vsl: Object.keys(byVsl).map(function (name) { return { name: name, vals: byVsl[name] }; }),
     meta: { rows: rows, accounts: rows }
+  };
+}
+
+function nextMonth(p) {
+  var m = +p.slice(0, 2), y = +p.slice(3);
+  return m === 12 ? '01-' + (y + 1) : pad2(m + 1) + '-' + y;
+}
+
+// One workbook = one monthly snapshot (user decision 2026-11-13): the Reserve column is the actual value of the
+// file's own month, which is the month of the first dated column; each dated column "MM-YYYY" is the
+// projection for the month after it (in the October file: Reserve = Oct actual, 10-2026 = Nov projected).
+function relabelSnapshot(s) {
+  var dated = s.periods.slice(1);
+  if (!dated.length) throw new Error('The General Reserve tab has no month columns after Reserve.');
+  var months = [dated[0]].concat(dated.map(nextMonth));
+  return {
+    kind: 'rolling', periods: months, totals: s.totals, check: s.check || null,
+    actual: months.map(function (m, i) { return i === 0; }),
+    from: months.map(function () { return dated[0]; }), // which file (by its month) each value came from
+    vsl: s.vsl, meta: s.meta
+  };
+}
+
+// History across files, independent of upload order: for each month, an actual value (a file's own month)
+// beats any projection; between two actuals, or two projections, the newer file wins. Stored data from older
+// versions (without `actual`/`from`) is dropped.
+function mergeHistory(old, snap) {
+  var rows = {};
+  var add = function (src) {
+    src.periods.forEach(function (p, i) {
+      var e = { total: src.totals[i], check: src.check ? src.check[i] : null, actual: !!src.actual[i], from: src.from[i],
+        vsl: src.vsl.map(function (r) { return [r.name, r.vals[i]]; }) };
+      var cur = rows[p];
+      var wins = !cur || (e.actual && !cur.actual) || (e.actual === cur.actual && periodKey(e.from) >= periodKey(cur.from));
+      if (wins) rows[p] = e;
+    });
+  };
+  if (old && old.actual && old.from) add(old);
+  add(snap);
+  var periods = Object.keys(rows).sort(cmpPeriod), names = {};
+  periods.forEach(function (p) { rows[p].vsl.forEach(function (v) { names[v[0]] = 1; }); });
+  var col = function (key) { return periods.map(function (p) { return rows[p][key]; }); };
+  return {
+    kind: 'rolling', periods: periods, totals: col('total'), check: col('check'), actual: col('actual'), from: col('from'),
+    risk: mergeRisk(old && old.actual && old.from ? old.risk : null, riskFromSnapshot(snap)),
+    vsl: Object.keys(names).map(function (name) {
+      return { name: name, vals: periods.map(function (p) { var v = rows[p].vsl.find(function (x) { return x[0] === name; }); return v ? v[1] : 0; }) };
+    }),
+    meta: snap.meta
+  };
+}
+
+// Rolling Risk (user rule 2026-12-01). Each file subtracts its own month from every later month:
+//   risk[T] = GeneralReserve_file[T] - GeneralReserve_file[file month], for T after the file month (also per VSL).
+// A month's value comes from the newest file loaded before that month. So with the October file, November is
+// Nov - Oct; when the November file arrives, that November value stays fixed (the real risk) and only December
+// onward is replaced, now subtracting November.
+function riskFromSnapshot(snap) {
+  var minus = function (a) { return a.slice(1).map(function (v) { return v - a[0]; }); };
+  return {
+    periods: snap.periods.slice(1), totals: minus(snap.totals),
+    from: snap.periods.slice(1).map(function () { return snap.periods[0]; }),
+    vsl: snap.vsl.map(function (r) { return { name: r.name, vals: minus(r.vals) }; })
+  };
+}
+
+function mergeRisk(old, add) {
+  var rows = {};
+  [old, add].forEach(function (src) {
+    if (!src) return;
+    src.periods.forEach(function (p, i) {
+      var cur = rows[p];
+      if (!cur || periodKey(src.from[i]) >= periodKey(cur.from)) {
+        rows[p] = { total: src.totals[i], from: src.from[i], vsl: src.vsl.map(function (r) { return [r.name, r.vals[i]]; }) };
+      }
+    });
+  });
+  var periods = Object.keys(rows).sort(cmpPeriod), names = {};
+  periods.forEach(function (p) { rows[p].vsl.forEach(function (v) { names[v[0]] = 1; }); });
+  return {
+    periods: periods,
+    totals: periods.map(function (p) { return rows[p].total; }),
+    from: periods.map(function (p) { return rows[p].from; }),
+    vsl: Object.keys(names).map(function (name) {
+      return { name: name, vals: periods.map(function (p) { var v = rows[p].vsl.find(function (x) { return x[0] === name; }); return v ? v[1] : 0; }) };
+    })
+  };
+}
+
+// The Rolling Risk view: months up to the latest file loaded are fixed; later months are projections.
+function riskView(acc) {
+  if (!acc || !acc.risk || !acc.risk.periods.length) return null;
+  var last = -1;
+  acc.periods.forEach(function (p, i) { if (acc.actual && acc.actual[i]) last = Math.max(last, periodKey(p)); });
+  var r = acc.risk;
+  return {
+    kind: 'general', periods: r.periods, from: r.from, totals: r.totals, vsl: r.vsl,
+    actual: r.periods.map(function (p) { return periodKey(p) <= last; }), meta: acc.meta
   };
 }
 
@@ -393,10 +498,10 @@ function processCsv(text, kind) {
       indexes.forEach(function (x) { out[x].push(row[x]); });
     }
     return out;
-  });
+  }, head[hi - 1]);
 }
 </script>
-<script src="demo-data.js"></script>
+
 <script>
 var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 function periodKey(p) { var m = /^(\d{2})-(\d{4})$/.exec(p); return m ? (+m[2]) * 12 + (+m[1]) : -1; }
@@ -410,14 +515,10 @@ var int = new Intl.NumberFormat('en-US');
 var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-function defaultGeneralIndex(periods) {
-  if (state.rolling) {
-    var firstDated = state.rolling.periods[1], i = periods.indexOf(firstDated);
-    if (i >= 0) return i;
-  }
-  var now = new Date(), target = now.getFullYear() * 12 + now.getMonth(); // previous month = closed month
+// Opens on the latest actual month (the newest file's own month).
+function latestActualIndex(d) {
   var best = 0;
-  periods.forEach(function (p, i) { if (periodKey(p) <= target) best = i; });
+  ((d && d.actual) || []).forEach(function (a, i) { if (a) best = i; });
   return best;
 }
 
@@ -437,8 +538,8 @@ function render() {
   var i = state.sel[state.view];
   main.innerHTML =
     '<div class="hero" id="hero"></div>' +
-    '<section class="block"><h3>' + (d.kind === 'general' ? 'New 360+ balances by month' : 'Reserve by month') + '</h3>' +
-      '<p class="hint">Select a month to update the figures above and the table below.</p>' +
+    '<section class="block"><h3>' + (d.kind === 'general' ? 'Rolling Risk by month' : 'Reserve by month') + '</h3>' +
+      '<p class="hint">Select a month to update the figures above and the table below.' + (d.actual && d.actual.some(function (a) { return !a; }) ? ' Dashed bars and months with * are projections.' : '') + '</p>' +
       '<div class="chart" id="chart"><div class="tip" id="tip"></div></div></section>' +
     '<section class="block"><h3>By VSL</h3><div class="scroll" id="table"></div>' +
       '<p class="meta">' + int.format(d.meta.rows) + ' rows, ' + int.format(d.meta.accounts) + ' accounts' + (d.meta.monthColumn ? ', month column “' + esc(d.meta.monthColumn) + '”' : '') + (state.source ? ' from ' + esc(state.source) : '') + (state.updated ? ', updated ' + new Date(state.updated).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : '') + '.</p></section>';
@@ -462,21 +563,23 @@ function renderHero(d, i) {
   var p = d.periods[i], title, sub;
   if (d.kind === 'general') {
     title = longLabel(p);
-    sub = 'Balances that reached 360+ days in ' + longLabel(p) + ', netted per account and floored at zero.';
+    sub = 'General Reserve in ' + longLabel(p) + ' minus ' + longLabel(d.from[i]) + ', from the ' + longLabel(d.from[i]) + ' file' + (d.actual && !d.actual[i] ? ' (projected).' : ' (fixed).');
   } else if (p === 'Reserve') {
     title = 'Reserve';
     sub = (d.periods[1] ? longLabel(d.periods[1]) + ' reserve: ' : '') + 'the accumulated stock in the Reserve column.';
   } else {
     title = longLabel(p);
-    sub = 'Reserve plus everything that rolled into 360+ through ' + longLabel(p) + '.';
+    sub = !d.actual ? 'Reserve plus everything that rolled into 360+ through ' + longLabel(p) + '.'
+      : d.actual[i] ? 'Actual: the Reserve column of the ' + longLabel(p) + ' file.'
+      : 'Projected, from the latest file loaded.';
   }
   var delta = '';
-  if (i > 0) {
+  if (i > 0 && d.kind !== 'general') {
     var diff = d.totals[i] - d.totals[i - 1];
     delta = ' <span class="' + (diff >= 0 ? 'up' : 'down') + '">' + (diff >= 0 ? '+' : '−') + money.format(Math.abs(diff)) + '</span> vs ' + esc(shortLabel(d.periods[i - 1])) + '.';
   }
   var check = '';
-  if (d.check) {
+  if (d.check && d.check[i] != null) {
     var gap = d.totals[i] - d.check[i];
     check = Math.abs(gap) < 1
       ? '<span class="check ok">Matches the workbook total for this column.</span>'
@@ -495,23 +598,27 @@ function niceMax(v) {
 function renderChart(d, sel) {
   var box = $('chart'), W = Math.max(300, box.clientWidth), H = 280;
   var padL = 58, padR = 8, padT = 26, padB = 30, n = d.periods.length;
-  var max = niceMax(Math.max.apply(null, d.totals)), plotH = H - padT - padB;
+  var hi = Math.max.apply(null, d.totals), lo = Math.min.apply(null, d.totals);
+  var max = hi > 0 ? niceMax(hi) : 0, min = lo < 0 ? -niceMax(-lo) : 0, plotH = H - padT - padB;
+  if (max === min) max = 1;
   var slot = (W - padL - padR) / n, bw = Math.max(6, Math.min(56, slot * 0.62));
   var every = Math.max(1, Math.ceil(58 / slot));
-  var y = function (v) { return padT + plotH - (v / max) * plotH; };
+  var y = function (v) { return padT + (max - v) / (max - min) * plotH; }, y0 = y(0);
   var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-label="Reserve by month"><g class="grid">';
   for (var t = 0; t <= 4; t++) {
-    var tv = max * t / 4, ty = y(tv);
+    var tv = min + (max - min) * t / 4, ty = y(tv);
     svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + ty + '" y2="' + ty + '"/><text x="' + (padL - 8) + '" y="' + (ty + 4) + '" text-anchor="end">' + compact.format(tv) + '</text>';
   }
   svg += '</g>';
   d.periods.forEach(function (p, i) {
-    var cx = padL + slot * i + slot / 2, v = d.totals[i], top = y(v), h = padT + plotH - top, x = cx - bw / 2, r = Math.min(4, bw / 2, h);
-    var path = h > 0 ? 'M' + x + ',' + (padT + plotH) + 'V' + (top + r) + 'Q' + x + ',' + top + ' ' + (x + r) + ',' + top + 'H' + (x + bw - r) + 'Q' + (x + bw) + ',' + top + ' ' + (x + bw) + ',' + (top + r) + 'V' + (padT + plotH) + 'Z' : '';
+    var cx = padL + slot * i + slot / 2, v = d.totals[i], top = y(v), x = cx - bw / 2;
+    // Rounded 4px end away from the zero line; works for negative bars too.
+    var h = Math.abs(y0 - top), sgn = v >= 0 ? 1 : -1, r = Math.min(4, bw / 2, h) * sgn;
+    var path = h > 0 ? 'M' + x + ',' + y0 + 'V' + (top + r) + 'Q' + x + ',' + top + ' ' + (x + Math.abs(r)) + ',' + top + 'H' + (x + bw - Math.abs(r)) + 'Q' + (x + bw) + ',' + top + ' ' + (x + bw) + ',' + (top + r) + 'V' + y0 + 'Z' : '';
     svg += '<g class="col' + (i === sel ? ' sel' : '') + '" data-i="' + i + '" tabindex="' + (i === sel ? 0 : -1) + '" role="button" aria-pressed="' + (i === sel) + '" aria-label="' + esc(longLabel(p) + ': ' + money.format(v)) + '">' +
       '<rect class="hit" x="' + (cx - slot / 2 + 1) + '" y="' + padT + '" width="' + (slot - 2) + '" height="' + plotH + '" fill="transparent" rx="6"/>' +
-      (path ? '<path class="bar" d="' + path + '"/>' : '') +
-      (i === sel ? '<text class="vlab" x="' + cx + '" y="' + (top - 8) + '" text-anchor="middle">' + compact.format(v) + '</text>' : '') +
+      (path ? '<path class="bar' + (d.actual && !d.actual[i] ? ' proj' : '') + '" d="' + path + '"/>' : '') +
+      (i === sel ? '<text class="vlab" x="' + cx + '" y="' + (v >= 0 ? top - 8 : top + 16) + '" text-anchor="middle">' + compact.format(v) + '</text>' : '') +
       ((i % every === 0 || i === sel) ? '<text class="xlab" x="' + cx + '" y="' + (H - 8) + '" text-anchor="middle">' + esc(shortLabel(p)) + '</text>' : '') +
       '</g>';
   });
@@ -539,17 +646,18 @@ function renderChart(d, sel) {
 }
 
 function renderTable(d, sel) {
-  var rows = d.vsl.filter(function (r) { return r.vals.some(function (v) { return v > 0; }); })
+  var rows = d.vsl.filter(function (r) { return r.vals.some(function (v) { return Math.round(v) !== 0; }); })
     .sort(function (a, b) { return b.vals[sel] - a.vals[sel] || a.name.localeCompare(b.name); });
   var max = 0;
-  rows.forEach(function (r) { r.vals.forEach(function (v) { if (v > max) max = v; }); });
+  rows.forEach(function (r) { r.vals.forEach(function (v) { if (Math.abs(v) > max) max = Math.abs(v); }); });
   var html = '<table><thead><tr><th scope="col">VSL</th>' + d.periods.map(function (p, i) {
-    return '<th scope="col"' + (i === sel ? ' class="sel"' : '') + '>' + esc(shortLabel(p)) + '</th>';
+    var proj = d.actual && !d.actual[i];
+    return '<th scope="col" class="' + (i === sel ? 'sel' : '') + (proj ? ' proj' : '') + '"' + (proj ? ' title="Projected"' : '') + '>' + esc(shortLabel(p)) + (proj ? '*' : '') + '</th>';
   }).join('') + '</tr></thead><tbody>';
   rows.forEach(function (r) {
     html += '<tr><th scope="row">' + esc(r.name) + '</th>' + r.vals.map(function (v, i) {
-      var a = max > 0 && v > 0 ? (0.05 + 0.4 * Math.sqrt(v / max)).toFixed(3) : 0;
-      return '<td class="' + (v > 0 ? '' : 'zero') + (i === sel ? ' sel' : '') + '" style="--a:' + a + '">' + (v > 0 ? money.format(v) : '–') + '</td>';
+      var nz = Math.round(v) !== 0, a = max > 0 && v > 0 ? (0.05 + 0.4 * Math.sqrt(v / max)).toFixed(3) : 0;
+      return '<td class="' + (nz ? (v < 0 ? 'neg' : '') : 'zero') + (i === sel ? ' sel' : '') + '" style="--a:' + a + '">' + (nz ? money.format(v) : '–') + '</td>';
     }).join('') + '</tr>';
   });
   html += '</tbody><tfoot><tr><th scope="row">Total</th>' + d.totals.map(function (v, i) {
@@ -575,10 +683,10 @@ function gs(fn, arg) {
 function show(data) {
   data = data || {};
   state.loaded = true;
-  state.general = data.general || null; state.rolling = data.rolling || null;
+  state.rolling = data.rolling || null; state.general = riskView(state.rolling);
   state.source = data.source || ''; state.updated = data.updated || '';
-  state.sel.rolling = 0;
-  if (state.general) state.sel.general = defaultGeneralIndex(state.general.periods);
+  state.sel.rolling = latestActualIndex(state.rolling);
+  state.sel.general = latestActualIndex(state.general);
   var both = state.general && state.rolling;
   document.querySelector('.seg[aria-label="View"]').hidden = !both;
   if (!state[state.view]) state.view = state.rolling ? 'rolling' : 'general';
@@ -636,7 +744,7 @@ function buildFromGrid(g, kind) {
     indexes.forEach(function (x) { out[x] = []; });
     for (var r = hi + 1; r <= g.last; r++) indexes.forEach(function (x) { out[x].push(g.get(r, x)); });
     return out;
-  });
+  }, head[hi - 1]);
 }
 
 // Pre-selects a tab only when there is no doubt; otherwise the admin must choose (a wrong guess gives wrong totals).
@@ -651,9 +759,7 @@ function fillTabs(id, tabs, prefer) {
   sel.value = pick || (tabs[0] ? tabs[0].name : '');
 }
 
-// Tab names used by the source workbook:
 // monthly 360+ data is in "Rolling Oct" (column "Month-Year 360+"), the accumulated sheet is "PV".
-var MONTHLY_TABS = [/^rolling oct/i, /^rolling/i, /risk/i];
 var ACCUMULATED_TABS = [/^pv$/i, /^rolling/i];
 
 $('xlsxFile').addEventListener('change', async function () {
@@ -665,19 +771,17 @@ $('xlsxFile').addEventListener('change', async function () {
     await loadXlsxLib();
     var buf = await f.arrayBuffer();
     var wb = XLSX.read(buf, Object.assign({ sheetRows: 15 }, XLSX_OPTS));
-    var found = { general: [], rolling: [] };
+    var found = { rolling: [] };
     wb.SheetNames.forEach(function (n) {
       var g = grid(wb.Sheets[n]); if (!g) return;
       var head = gridHead(g), hi = findHeaderRow(head); if (hi < 0) return;
       var full = wb.Sheets[n]['!fullref'] || wb.Sheets[n]['!ref'];
       var tab = { name: n, rows: Math.max(0, XLSX.utils.decode_range(full).e.r - hi) };
-      try { resolveGeneral(head[hi]); found.general.push(tab); } catch (e) { /* not a monthly (PV) tab */ }
       try { resolveRolling(head[hi]); found.rolling.push(tab); } catch (e) { /* not an accumulated tab */ }
     });
-    if (!found.general.length && !found.rolling.length) {
-      throw new Error('No tab in ' + f.name + ' has the expected columns (oracle_account_number with Mont-Year 360+ and Balance due, or with Reserve).');
+    if (!found.rolling.length) {
+      throw new Error('No tab in ' + f.name + ' has the General Reserve columns (oracle_account_number, collections_vsl and Reserve).');
     }
-    fillTabs('tabGeneral', found.general, MONTHLY_TABS);
     fillTabs('tabRolling', found.rolling, ACCUMULATED_TABS);
     xlsxBuf = buf; xlsxName = f.name;
     $('tabPick').hidden = false;
@@ -690,26 +794,25 @@ $('xlsxFile').addEventListener('change', async function () {
 
 $('ldGo').addEventListener('click', runLoad);
 async function runLoad() {
-  var go = $('ldGo'), files = { general: $('csvGeneral').files[0], rolling: $('csvRolling').files[0] };
-  var tabs = { general: $('tabGeneral').value, rolling: $('tabRolling').value };
-  var useXlsx = xlsxBuf && (tabs.general || tabs.rolling);
+  var go = $('ldGo'), files = { rolling: $('csvRolling').files[0] };
+  var tabs = { rolling: $('tabRolling').value };
+  var useXlsx = xlsxBuf && tabs.rolling;
   go.disabled = true;
   try {
     var part = {};
     if (useXlsx) {
       setStatus('Reading ' + xlsxName + '. Large workbooks can take a minute…'); await tick();
-      var names = [tabs.general, tabs.rolling].filter(Boolean);
+      var names = [tabs.rolling];
       var wb = XLSX.read(xlsxBuf, Object.assign({ sheets: names }, XLSX_OPTS));
-      ['general', 'rolling'].forEach(function (kind) {
-        if (!tabs[kind]) return;
+      ['rolling'].forEach(function (kind) {
         try { part[kind] = buildFromGrid(grid(wb.Sheets[tabs[kind]]), kind); }
         catch (e) { throw new Error('Tab "' + tabs[kind] + '": ' + e.message); }
       });
       part.source = xlsxName + ' (' + names.join(', ') + ')';
     } else {
-      if (xlsxBuf && !files.general && !files.rolling) throw new Error('Choose at least one tab.');
-      if (!files.general && !files.rolling) throw new Error('Choose an Excel workbook, or CSV files.');
-      part.source = [files.general, files.rolling].filter(Boolean).map(function (f) { return f.name; }).join(' and ');
+      if (xlsxBuf && !files.rolling) throw new Error('Choose the General Reserve tab.');
+      if (!files.rolling) throw new Error('Choose an Excel workbook, or a CSV file.');
+      part.source = files.rolling.name;
       for (var kind in files) {
         if (!files[kind]) continue;
         setStatus('Reading ' + files[kind].name + '…'); await tick();
@@ -717,6 +820,8 @@ async function runLoad() {
         catch (e) { throw new Error(files[kind].name + ': ' + e.message); }
       }
     }
+    // Reserve column = this file's month (actual); later columns are projections. Earlier months are kept.
+    part.rolling = mergeHistory(state.rolling, relabelSnapshot(part.rolling));
     setStatus('Saving…');
     var saved = hasServer ? await gs('saveDashboard', part)
       : { general: part.general || state.general, rolling: part.rolling || state.rolling, source: part.source, updated: new Date().toISOString() };
@@ -736,10 +841,7 @@ function start(resp) {
   show(resp && resp.data);
 }
 render();
-if (window.DEMO_DATA) {
-  start({ data: window.DEMO_DATA, isAdmin: true });
-  ['General', 'Rolling'].forEach(function (k) { $('dl' + k).href = URL.createObjectURL(new Blob([window.DEMO_CSV[k.toLowerCase()]], { type: 'text/csv' })); });
-}
+if (window.DEMO_DATA) start({ data: window.DEMO_DATA, isAdmin: location.hash === '#admin' });
 else if (hasServer) {
   google.script.run
     .withSuccessHandler(start)
@@ -747,5 +849,3 @@ else if (hasServer) {
     .getDashboard();
 }
 </script>
-</body>
-</html>
