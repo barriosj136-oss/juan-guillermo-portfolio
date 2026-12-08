@@ -113,7 +113,11 @@
       },
       {
         "label": "Dashboards and tools",
-        "value": "Google Apps Script · Chart.js and SVG charts · HTML · CSS · JavaScript · React · Next.js · TypeScript · CSV"
+        "value": "Google Apps Script · Chart.js and SVG charts · CSV"
+      },
+      {
+        "label": "Frontend development (self-taught)",
+        "value": "HTML · CSS · JavaScript · TypeScript · React · Next.js · responsive and installable web apps; learned through self-directed practice and used in production in Kuadrito, Grit, and this portfolio"
       },
       {
         "label": "AI-assisted work",
@@ -250,7 +254,11 @@
       },
       {
         "label": "Dashboards y herramientas",
-        "value": "Google Apps Script · gráficos con Chart.js y SVG · HTML · CSS · JavaScript · React · Next.js · TypeScript · CSV"
+        "value": "Google Apps Script · gráficos con Chart.js y SVG · CSV"
+      },
+      {
+        "label": "Desarrollo frontend (autodidacta)",
+        "value": "HTML · CSS · JavaScript · TypeScript · React · Next.js · apps web responsivas e instalables; aprendido con práctica propia y usado en producción en Kuadrito, Grit y este portafolio"
       },
       {
         "label": "Trabajo asistido por IA",
